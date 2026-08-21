@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Tareas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1>Gestor de Tareas</h1>
+      <p class="app__subtitle">Administra tus tareas personales de forma simple.</p>
+    </header>
+
+    <section class="form-section" aria-labelledby="nueva-tarea-titulo">
+      <h2 id="nueva-tarea-titulo" class="visually-hidden">Nueva tarea</h2>
+      <form id="task-form" class="task-form" novalidate>
+        <div class="task-form__fields">
+          <label for="task-title" class="visually-hidden">Título</label>
+          <input
+            id="task-title"
+            name="title"
+            type="text"
+            placeholder="¿Qué necesitas hacer?"
+            required
+            maxlength="200"
+            autocomplete="off"
+          >
+
+          <label for="task-description" class="visually-hidden">Descripción</label>
+          <input
+            id="task-description"
+            name="description"
+            type="text"
+            placeholder="Descripción opcional"
+            maxlength="500"
+            autocomplete="off"
+          >
+        </div>
+
+        <button type="submit" class="btn btn--primary">Agregar</button>
+      </form>
+    </section>
+
+    <section class="filters" aria-label="Filtros de tareas">
+      <button type="button" class="btn btn--filter is-active" data-filter="all">Todas</button>
+      <button type="button" class="btn btn--filter" data-filter="pending">Pendientes</button>
+      <button type="button" class="btn btn--filter" data-filter="completed">Completadas</button>
+    </section>
+
+    <section class="tasks" aria-labelledby="lista-tareas-titulo">
+      <div class="tasks__header">
+        <h2 id="lista-tareas-titulo" class="tasks__title">Tareas</h2>
+        <span id="task-count" class="tasks__count">0 tareas</span>
+      </div>
+
+      <ul id="task-list" class="task-list" role="list"></ul>
+
+      <p id="empty-state" class="empty-state" hidden>No hay tareas para mostrar.</p>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
